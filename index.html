@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mingqi Gao | Computational Biomedicine &amp; Health Data Science</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --ink: #1e2328;
+      --muted: #55606e;
+      --line: #e2e7ee;
+      --primary: #1d3557;
+      --accent: #c84b31;
+      --teal: #2a9d8f;
+      --slate: #4a6688;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; transition: color 0.18s ease; }
+    a:hover { color: var(--accent); }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+    }
+    .brand span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.92rem;
+      margin-left: 8px;
+    }
+    .nav { display: flex; gap: 22px; font-size: 0.93rem; font-weight: 500; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 44px 24px 72px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 30px;
+      align-items: start;
+      box-shadow: 0 6px 24px rgba(29, 53, 87, 0.04);
+    }
+    .monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--slate) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 { font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--ink); }
+    .subtitle { color: var(--slate); font-weight: 600; font-size: 1.03rem; margin-bottom: 14px; }
+    .bio { color: var(--muted); max-width: 780px; margin-bottom: 20px; font-size: 0.98rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pill {
+      font-size: 0.80rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eef3f8;
+      color: var(--primary);
+      border: 1px solid #d7e1ec;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.90rem;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #142742; color: #fff; }
+    .btn-outline { background: transparent; color: var(--primary); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section { margin-top: 44px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+    .section-header h2 { font-size: 1.32rem; color: var(--primary); letter-spacing: -0.01em; }
+    .section-header span { font-size: 0.86rem; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(29, 53, 87, 0.06);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .tag-featured { background: #fdecea; color: var(--accent); }
+    .tag-method { background: #e8f5f3; color: #1b746a; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--ink); }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .meta-list { list-style: none; font-size: 0.86rem; color: var(--muted); }
+    .meta-list li { padding: 4px 0; border-top: 1px dashed var(--line); }
+    .stack-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    .stack-table th, .stack-table td {
+      text-align: left;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .stack-table th { background: #f2f5f9; color: var(--primary); width: 240px; font-weight: 600; }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.84rem;
+      background: #f1f4f8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #243b55;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; padding: 26px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Mingqi Gao <span>Health Data Science &amp; Computational Biology</span></div>
+      <nav class="nav">
+        <a href="#focus">Methodology</a>
+        <a href="#projects">Open Benchmarks</a>
+        <a href="#stack">Technical Stack</a>
+        <a href="#principles">Reproducibility</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="monogram">MG</div>
+      <div>
+        <h1>Mingqi Gao</h1>
+        <div class="subtitle">Graduate Researcher in Health Data Science &amp; Quantitative Biomedicine · Peking University</div>
+        <p class="bio">
+          I build reproducible Python and R computational workflows for clinical transcriptomics,
+          multi-scale single-cell integration, and calibrated biomedical machine learning. My methodological work
+          emphasizes biological-unit integrity, DOME/TRIPOD+AI model validation, probability calibration, and
+          out-of-distribution safety for clinical decision support.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Python Scientific Computing</span>
+          <span class="pill">Calibrated Clinical ML (DOME)</span>
+          <span class="pill">Single-Cell &amp; Pseudobulk Statistics</span>
+          <span class="pill">Decision Curve Analysis</span>
+          <span class="pill">Publication Data Visualization</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../site_project_showcase/index.html" id="showcase-link">
+            Explore ICU Sepsis Host-Omics Portal &rarr;
+          </a>
+          <a class="btn btn-outline" href="#projects">Open Benchmark Portfolio</a>
+          <a class="btn btn-outline" href="https://github.com/xxxCamille" target="_blank" rel="noopener">GitHub (@xxxCamille)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="section-header">
+        <h2>Core Quantitative Domains</h2>
+        <span>Methodological Focus (Public Benchmark Studies)</span>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag tag-method">Statistical Genomics</span>
+          <h3>Multi-Scale Host Transcriptomics</h3>
+          <p>
+            Empirical-Bayes moderated linear modeling, pathway activity compression, and donor-level
+            pseudobulk inference that eliminate single-cell pseudoreplication while preserving lineage specificity.
+          </p>
+          <ul class="meta-list">
+            <li>Empirical-Bayes shrinkage &amp; BH-FDR multiplicity control</li>
+            <li>Explicit contrast polarity &amp; arithmetic sign verification</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag tag-method">Clinical Machine Learning</span>
+          <h3>Calibrated Risk &amp; Decision Utility</h3>
+          <p>
+            Leakage-free nested cross-validation separating outer evaluation folds from inner Platt sigmoid
+            calibration, paired with Decision Curve Analysis (DCA) and clinical baseline ablation.
+          </p>
+          <ul class="meta-list">
+            <li>Brier score, ECE &amp; Wilson 95% reliability intervals</li>
+            <li>Mahalanobis PCA out-of-distribution selective abstention</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag tag-method">Visual Analytics</span>
+          <h3>Restrained Publication Graphics</h3>
+          <p>
+            Editable Type-42 vector figure grammars tailored to observation units (adjacent sample boxplots,
+            clean dot-free single-cell boxplots, and density-inset violins) plus interactive web calculators.
+          </p>
+          <ul class="meta-list">
+            <li>Composite multi-panel layouts with standalone vector subpanels</li>
+            <li>Client-side SHAP interpretability &amp; risk simulation</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-header">
+        <h2>Featured Open-Data Research &amp; Coursework</h2>
+        <span>100% Public Clinical &amp; Single-Cell Benchmarks</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag tag-featured">PKU Python Course Capstone</span>
+          <h3>Calibrated 28-Day ICU Sepsis Mortality Prediction &amp; Single-Cell Myeloid Dissection</h3>
+          <p>
+            End-to-end Python pipeline integrating the prospective MARS ICU sepsis whole-blood cohort
+            (<code>GSE65682</code>, n = 479 independent patients + 42 healthy controls) with human fatal-sepsis
+            PBMC scRNA-seq (<code>GSE167363</code>, 56,638 QC-passed cells) to quantify myeloid
+            <code>MS1</code> hyper-inflammation versus adaptive <code>MHC-II/TCR</code> immunoparalysis.
+          </p>
+          <ul class="meta-list">
+            <li><strong>External Validation:</strong> Integrated RBF-SVM AUROC = 0.647 vs. Clinical Baseline 0.539</li>
+            <li><strong>Calibration &amp; OOD:</strong> Platt calibration cut Brier error from 0.219 to 0.170; OOD abstention reached AUROC = 0.674</li>
+            <li><strong>Interactive Portal:</strong> <a href="../site_project_showcase/index.html">Launch Live Risk &amp; OOD Calculator &rarr;</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag tag-method">Open Workflow Engineering</span>
+          <h3>Stage-Gated Biomedical Verification Toolkit</h3>
+          <p>
+            Automated static and empirical auditing utilities for Python and R data-science scripts, enforcing
+            three-stage schema inspection, contrast-polarity sign checks, and leakage-free cross-validation contracts.
+          </p>
+          <ul class="meta-list">
+            <li><strong>Static AST Checks:</strong> Directory-only path headers, short auditable stages, zero hidden iteration</li>
+            <li><strong>Polarity Guard:</strong> Independent matrix recomputation of top upregulated and downregulated features</li>
+            <li><strong>Stack:</strong> <code>Python 3.12</code> · <code>scikit-learn</code> · <code>statsmodels</code> · <code>SHAP</code> · <code>R ggplot2</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="section-header">
+        <h2>Technical Computing Stack</h2>
+        <span>Data Engineering · Statistical Inference · Deployment</span>
+      </div>
+      <table class="stack-table">
+        <tbody>
+          <tr>
+            <th>Python Data Science</th>
+            <td><code>numpy</code>, <code>pandas</code>, <code>scipy.sparse</code>, <code>statsmodels</code>, <code>scikit-learn</code>, <code>shap</code>, <code>umap-learn</code>, <code>ruff</code>, <code>pytest</code></td>
+          </tr>
+          <tr>
+            <th>Biostatistics &amp; Omics</th>
+            <td>Empirical-Bayes linear models (<code>limma</code>), preranked pathway enrichment, single-cell pseudobulk aggregation, survival &amp; multivariable logistic modeling</td>
+          </tr>
+          <tr>
+            <th>Clinical ML Validation</th>
+            <td>Nested stratified CV, Platt sigmoid &amp; isotonic probability calibration, bootstrap 95% CIs, Decision Curve Analysis (DCA), Mahalanobis OOD detection</td>
+          </tr>
+          <tr>
+            <th>Publishing &amp; Web</th>
+            <td>LaTeX (<code>Tectonic</code> / BibTeX), editable Type-42 vector PDFs (<code>patchwork</code> / <code>Matplotlib</code>), interactive HTML5 / Plotly.js scientific portals on GitHub Pages</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="section-header">
+        <h2>Scientific Reproducibility Standards</h2>
+        <span>Core Analytical Commitments</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Biological-Unit Integrity</h3>
+          <p>Never treat technical replicates, longitudinal draws, or individual cells as independent patients during formal hypothesis testing or cross-validation.</p>
+        </div>
+        <div class="card">
+          <h3>2. Strict Holdout Isolation</h3>
+          <p>Perform imputation, scaling, feature screening, and probability calibration strictly inside training folds before touching locked external validation cohorts.</p>
+        </div>
+        <div class="card">
+          <h3>3. Calibrated Clinical Action</h3>
+          <p>Evaluate clinical models on probability reliability and net decision benefit across realistic clinical thresholds rather than threshold-free AUROC alone.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Mingqi Gao · Peking University Health Data Science Python Course Portfolio</div>
+      <div>Hosted via GitHub Pages · Publicly Accessible Academic Profile</div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if (host.endsWith("github.io")) {
+        var link = document.getElementById("showcase-link");
+        if (link) {
+          link.setAttribute("href", "https://xxxcamille.github.io/sepsis-host-omics/");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
